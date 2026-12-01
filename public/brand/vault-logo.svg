@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 248 64" role="img" aria-labelledby="title">
+  <title id="title">Vault</title>
+  <path id="symbol" fill="#171916" transform="translate(8 5)" d="M2 7H13L24 20L35 7H46L24 34Z M7 26H14L24 38L34 26H41L24 47Z"/>
+  <g id="wordmark" fill="#171916">
+    <path id="letter-v" d="M72 17H81L89 38L97 17H106L93 47H85Z"/>
+    <path id="letter-a" fill-rule="evenodd" d="M116 17H124L137 47H128L125.4 41H114.6L112 47H103Z M117.5 34H122.5L120 27.7Z"/>
+    <path id="letter-u" d="M141 17H149V34C149 38.1 151.2 40 155 40S161 38.1 161 34V17H169V34C169 42.8 163.8 47.5 155 47.5S141 42.8 141 34Z"/>
+    <path id="letter-l" d="M177 17H185V39.5H201V47H177Z"/>
+    <path id="letter-t" d="M204 17H236V24.5H224V47H216V24.5H204Z"/>
+  </g>
+</svg>

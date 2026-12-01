@@ -1,0 +1,48 @@
+:root {
+  --vault-charcoal: #171916;
+  --vault-dark: #211d19;
+  --vault-paper: #f7f7f2;
+  --vault-white: #ffffff;
+  --vault-lime: #b8d96a;
+  --vault-muted: #6c7067;
+  --vault-border: #e9eae2;
+
+  color-scheme: light;
+  --surface-canvas: var(--vault-paper);
+  --surface-panel: var(--vault-white);
+  --surface-raised: var(--vault-white);
+  --surface-hover: var(--vault-border);
+  --surface-pressed: var(--vault-border);
+  --surface-disabled: var(--vault-border);
+  --text-primary: var(--vault-charcoal);
+  --text-secondary: var(--vault-muted);
+  --border-subtle: var(--vault-border);
+  --border-control: var(--vault-muted);
+  --action-primary: var(--vault-lime);
+  --action-on-primary: var(--vault-charcoal);
+  --action-primary-hover: var(--vault-dark);
+  --action-on-hover: var(--vault-white);
+  --action-primary-pressed: var(--vault-charcoal);
+  --action-on-pressed: var(--vault-white);
+  --focus-ring: var(--vault-charcoal);
+}
+
+/* Proposed dark product palette. The current shell always uses light. */
+[data-theme="dark"] {
+  color-scheme: dark;
+  --surface-canvas: var(--vault-charcoal);
+  --surface-panel: var(--vault-dark);
+  --surface-raised: #2b2d27;
+  --surface-hover: #34372f;
+  --surface-pressed: #34372f;
+  --surface-disabled: #2b2d27;
+  --text-primary: var(--vault-white);
+  --text-secondary: #bec2b5;
+  --border-subtle: #41443c;
+  --border-control: #8b9182;
+  --action-primary-hover: var(--vault-white);
+  --action-on-hover: var(--vault-charcoal);
+  --action-primary-pressed: var(--vault-paper);
+  --action-on-pressed: var(--vault-charcoal);
+  --focus-ring: var(--vault-lime);
+}

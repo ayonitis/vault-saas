@@ -1,0 +1,50 @@
+.task-select-filters { display: flex; flex-wrap: wrap; gap: 0.5rem; max-width: 100%; }
+.task-select-filters select, .task-state select {
+  min-height: 2.75rem;
+  max-width: 100%;
+  padding-inline: 0.5rem;
+  border: 1px solid var(--border-control);
+  border-radius: 0.5rem;
+  background: var(--surface-panel);
+}
+.task-select-filters select { min-width: 0; max-width: 12rem; }
+.task-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 0.9fr) minmax(5.5rem, 0.65fr) minmax(5.5rem, 0.65fr) minmax(6.75rem, 0.65fr) 2.75rem;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+}
+.task-row + .task-row { border-top: 1px solid var(--border-subtle); }
+.task-assignee { display: flex; align-items: center; gap: 0.5rem; min-width: 0; }
+.task-assignee, .task-priority, .task-due { color: var(--text-secondary); }
+.task-priority[data-priority="High"] { color: var(--text-primary); font-weight: 600; }
+.task-actions { justify-self: end; }
+.task-form-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; }
+.task-project-notice { margin-bottom: 1rem; color: var(--text-secondary); }
+.task-project-notice a { text-decoration: underline; color: var(--text-primary); }
+.tasks-page .project-primary:disabled { background: var(--surface-disabled); cursor: not-allowed; }
+.tasks-page .project-dialog label > .project-form-error { color: #842e30; }
+
+@media (width < 48rem) {
+  .task-row {
+    grid-template-columns: minmax(0, 1fr) minmax(6.75rem, auto) 2.75rem;
+    grid-template-areas: "task task actions" "owner status status" "priority date date";
+    gap: 0.5rem;
+  }
+  .task-record { grid-area: task; }
+  .task-assignee { grid-area: owner; }
+  .task-priority { grid-area: priority; }
+  .task-due { grid-area: date; justify-self: end; }
+  .task-state { grid-area: status; justify-self: end; }
+  .task-actions { grid-area: actions; }
+  .task-select-filters select { flex: 1 1 8rem; max-width: 100%; }
+}
+
+.tasks-page .project-list-meta { min-height: 2.75rem; font-variant-numeric: tabular-nums; }
+.task-state { position: relative; width: min(100%, 7.5rem); }
+.task-state select { width: 100%; }
+.task-state[data-status="Done"] select { padding-inline-start: 1.75rem; background: var(--surface-canvas); }
+.task-done-mark { position: absolute; inset-inline-start: 0.5rem; top: calc(50% - 0.5rem); pointer-events: none; }
+.task-due { font-variant-numeric: tabular-nums; }
+.tasks-page button.project-button.project-primary:not(:disabled):hover { background: var(--action-primary-hover); color: var(--action-on-hover); }

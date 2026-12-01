@@ -1,0 +1,61 @@
+.calendar-toolbar, .calendar-navigation, .calendar-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+.calendar-toolbar, .calendar-filters { padding: 0.75rem 1rem; border-bottom: 1px solid var(--border-subtle); }
+.calendar-toolbar { justify-content: space-between; }
+.calendar-navigation h2 { font-size: 1.125rem; margin-inline-start: 0.25rem; }
+.calendar-filters select {
+  min-width: 0;
+  max-width: 100%;
+  min-height: 2.75rem;
+  padding-inline: 0.5rem;
+  border: 1px solid var(--border-control);
+  border-radius: 0.5rem;
+  background: var(--surface-panel);
+}
+.calendar-filters > p { margin-inline-start: auto; color: var(--text-secondary); font-variant-numeric: tabular-nums; }
+.calendar-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); }
+.calendar-weekday { padding: 0.5rem; font-weight: 600; color: var(--text-secondary); }
+.calendar-cell { min-height: 6rem; min-width: 0; padding: 0.5rem; border-top: 1px solid var(--border-subtle); }
+.calendar-cell:not(:nth-child(7n)) { border-inline-end: 1px solid var(--border-subtle); }
+.calendar-grid[data-view="Week"] .calendar-cell { min-height: 13rem; }
+.calendar-cell[data-outside="true"] { background: var(--surface-canvas); color: var(--text-secondary); }
+.calendar-cell > time { display: inline-grid; place-items: center; min-width: 1.75rem; min-height: 1.75rem; font-variant-numeric: tabular-nums; }
+.calendar-cell > time[aria-current] { border: 1px solid var(--vault-charcoal); border-radius: 0.25rem; font-weight: 600; background: var(--vault-lime); color: var(--vault-charcoal); }
+.calendar-cell ul, .calendar-agenda-day ul { display: grid; gap: 0.25rem; }
+.calendar-cell ul { margin-top: 0.25rem; }
+.calendar-cell summary { min-height: 2rem; display: flex; align-items: center; padding-inline: 0.25rem; text-decoration: underline; text-underline-offset: 0.2rem; }
+.calendar-event { min-width: 0; background: var(--surface-canvas); border-inline-start: 2px solid var(--border-control); border-radius: 0.25rem; }
+.calendar-event[data-kind="project"] { border-inline-start-color: var(--vault-charcoal); }
+.calendar-event-title { display: flex; align-items: start; gap: 0.25rem; width: 100%; min-height: 2rem; padding: 0.25rem; text-align: start; overflow-wrap: anywhere; }
+.calendar-event-title:hover { background: var(--surface-hover); text-decoration: underline; }
+.calendar-event-title > span { min-width: 0; }
+.calendar-grid .calendar-event-name { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+.calendar-event-title small { display: block; color: var(--text-secondary); font-size: 0.75rem; }
+.calendar-event[data-done="true"] .calendar-event-title { color: var(--text-secondary); }
+.calendar-event[data-overdue="true"] { border-inline-start-color: #842e30; }
+.calendar-event[data-overdue="true"] .calendar-event-title small { color: #842e30; font-weight: 600; }
+.calendar-event > p { padding: 0 0.75rem 0.5rem; color: var(--text-secondary); overflow-wrap: anywhere; }
+.calendar-mobile-agenda { display: none; }
+.calendar-agenda-day { padding: 0.75rem 1rem; }
+.calendar-agenda-day + .calendar-agenda-day { border-top: 1px solid var(--border-subtle); }
+.calendar-agenda-day h3 { display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.5rem; font-size: 1rem; }
+.calendar-agenda-day h3 span { padding: 0.125rem 0.25rem; background: var(--vault-lime); font-size: 0.75rem; }
+.calendar-agenda-day .calendar-event-title { min-height: 2.75rem; padding: 0.5rem 0.75rem; gap: 0.5rem; }
+.calendar-empty { padding: 1rem; color: var(--text-secondary); border-bottom: 1px solid var(--border-subtle); }
+@media (width < 48rem) {
+  .calendar-grid { display: none; }
+  .calendar-mobile-agenda { display: block; }
+  .calendar-navigation h2 { flex-basis: 100%; margin: 0.25rem 0 0; }
+  .calendar-filters select { flex: 1 1 9rem; }
+  .calendar-filters > p { margin-inline-start: 0; }
+}
+
+@media (48rem <= width < 60rem) {
+  .calendar-cell { min-height: 5rem; }
+  .calendar-grid .calendar-event-title { font-size: 0.75rem; }
+  .calendar-grid .calendar-event-title svg { width: 0.75rem; height: 0.75rem; margin-top: 0.125rem; }
+}
