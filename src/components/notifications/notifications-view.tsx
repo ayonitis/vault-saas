@@ -80,6 +80,8 @@ export function NotificationsView() {
           const name = related?.type === "task" ? tasks.find((task) => task.id === related.id)?.title :
             related?.type === "project" ? projects.find((project) => project.id === related.id)?.title :
             related?.type === "member" ? members.find((member) => member.id === related.id)?.name : undefined;
+          const targetAvailable = related?.type === "project" ? projects.some((project) => project.id === related.id && !project.archived) :
+            related?.type === "member" ? members.some((member) => member.id === related.id && !member.removed) : Boolean(name);
           return (
             <li className="inbox-row" key={item.id} data-unread={!item.read}>
               <Icon aria-hidden />
@@ -90,7 +92,7 @@ export function NotificationsView() {
                 <p>{item.id === "sample-jordan-joined" ? `A teammate joined ${workspace.name} to help with client operations.` : item.description}</p>
               </div>
               <div className="inbox-row-actions">
-                {related && <Link href={notificationRoutes[related.type]}>{destinationLabel[related.type]}</Link>}
+                {related && <Link href={notificationRoutes[related.type] + (targetAvailable ? `#${related.type}-${encodeURIComponent(related.id)}` : "")}>{destinationLabel[related.type]}</Link>}
                 <button type="button" aria-label={`${item.read ? "Mark as unread" : "Mark as read"}: ${item.title}`} onClick={() => {
                   if (onlyUnread && !item.read) heading.current?.focus();
                   report(setNotificationRead(item.id, !item.read), item.read ? "Notification marked as unread." : "Notification marked as read.");

@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { Menu, X } from "lucide-react";
 import { useRef, useState } from "react";
 import { VaultLogo } from "@/components/vault-logo";
@@ -18,7 +19,7 @@ export function SiteHeader() {
       }
     }}>
       <div className="site-wrap header-inner">
-        <a href="#top" aria-label="Vault home"><VaultLogo variant="light" decorative className="site-logo" /></a>
+        <Link href="/" aria-label="Vault home" onClick={() => setOpen(false)}><VaultLogo variant="light" decorative className="site-logo" /></Link>
         <button ref={toggle} className="menu-toggle" type="button" aria-expanded={open} aria-controls="primary-nav" aria-label={open ? "Close menu" : "Open menu"} onClick={() => setOpen((current) => !current)}>
           {open ? <X aria-hidden /> : <Menu aria-hidden />}
         </button>
@@ -27,8 +28,7 @@ export function SiteHeader() {
             {links.map(([name, href]) => <a key={href} href={href} onClick={() => setOpen(false)}>{name}</a>)}
           </div>
           <div className="nav-actions">
-            <a href="#availability" onClick={() => setOpen(false)}>Sign in</a>
-            <a href="#availability" className="marketing-button primary" onClick={() => setOpen(false)}>Get started</a>
+            <Link href="/app" className="marketing-button primary" onClick={() => setOpen(false)}>Get started</Link>
           </div>
         </nav>
       </div>

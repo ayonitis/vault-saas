@@ -33,7 +33,7 @@ function TaskRow({ task, project, member, edit, change }: {
   }
 
   return (
-    <li className="task-row">
+    <li className="task-row" id={`task-${task.id}`}>
       <div className="project-record task-record">
         <h2>{task.title}</h2>
         <p>{project ? project.title + (project.archived ? " · Archived project" : "") : "Project unavailable"}</p>

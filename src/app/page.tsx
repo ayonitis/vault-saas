@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { Metadata } from "next";
 import { ChartNoAxesColumnIncreasing, Check, ClipboardList, Eye, FolderKanban, Layers3, Plus, UsersRound } from "lucide-react";
 import { SiteHeader } from "@/components/marketing/site-header";
@@ -20,7 +21,7 @@ const features = [
 ];
 
 const steps = [
-  ["Create your workspace", "Give your team a shared place to plan and keep track of work."],
+  ["Open the demo workspace", "Start with sample projects and tasks in a workspace you can explore."],
   ["Organize projects and assign tasks", "Set up projects, break them into tasks, and decide who owns each next step."],
   ["Track progress and move work forward", "Review what’s complete, spot delays, and plan the next handoff."],
 ];
@@ -34,10 +35,10 @@ const plans = [
 const questions = [
   ["What is Vault?", "Vault is a project and team management platform being built to bring projects, tasks, and teammates together in one workspace."],
   ["Who is Vault designed for?", "Vault is designed for startups and small businesses that want a straightforward way to organize responsibilities and deadlines."],
-  ["What can teams manage with Vault?", "The planned workspace brings together projects, task assignments, deadlines, and progress. The sample overview above shows how they could fit together."],
+  ["What can teams manage with Vault?", "In the demo workspace, you can manage projects, assign tasks, review deadlines, and track progress."],
   ["Is Vault free?", "A Free tier is planned alongside Pro and Business. Prices, usage limits, and paid features are still being decided."],
-  ["Does Vault support team collaboration?", "Shared project visibility, task ownership, and team member management are part of the product plan. Live multi-user collaboration is still in development."],
-  ["Is Vault available yet?", "You can explore this homepage and the sample workspace today. Account creation and sign-in are not yet available."],
+  ["Does Vault support team collaboration?", "The demo lets you assign tasks and manage a sample team. Changes stay in your browser. Live multi-user collaboration is still in development."],
+  ["Is Vault available yet?", "You can open the interactive demo and try it with sample data. Account creation and sign-in are not yet available."],
 ];
 
 function SectionHeading({ label, title, id }: { label: string; title: string; id: string }) {
@@ -55,7 +56,8 @@ export default function HomePage() {
             <p className="section-label">Project and team management</p>
             <h1 id="hero-heading"><span>One workspace.</span>{" "}<span>Every project.</span>{" "}<span>Your entire team.</span></h1>
             <p className="hero-description">A clearer way to organize projects, people, and progress. Give each task an owner and see what’s ready for the next handoff.</p>
-            <div className="hero-actions"><a className="marketing-button primary" href="#availability">Get started free</a><a className="marketing-button secondary" href="#product">Explore features</a></div>
+            <div className="hero-actions"><Link className="marketing-button primary" href="/app">Get started free</Link><a className="marketing-button secondary" href="#product">Explore features</a></div>
+            <p className="section-description">Interactive demo · No account required</p>
           </div>
           <WorkspacePreview />
         </section>
@@ -105,7 +107,7 @@ export default function HomePage() {
             <SectionHeading id="pricing-heading" label="Pricing" title="Three plans in development" />
             <p className="section-description">Pricing details are coming soon. Prices, usage limits, and paid features are still being decided.</p>
             <div className="plan-list">{plans.map(([name, copy]) => <article key={name}><h3>{name}</h3><p>{copy}</p></article>)}</div>
-            <a className="marketing-button secondary" href="#availability">Explore availability</a>
+            <Link className="marketing-button secondary" href="/app/settings/billing">Compare demo plans</Link>
           </div>
         </section>
 
@@ -118,17 +120,17 @@ export default function HomePage() {
 
         <section id="availability" className="closing-band" aria-labelledby="closing-heading">
           <div className="site-wrap section-space closing-inner">
-            <div><h2 id="closing-heading">Bring your team’s work into focus.</h2><p>Vault is in development. Account creation and sign-in will open in a future release.</p></div>
-            <a className="marketing-button primary" href="#workspace-preview">Explore the workspace preview</a>
+            <div><h2 id="closing-heading">Bring your team’s work into focus.</h2><p>Explore the interactive demo with sample data. Account creation and sign-in are not available yet.</p></div>
+            <Link className="marketing-button primary" href="/app">Open the demo workspace</Link>
           </div>
         </section>
       </main>
 
       <footer className="site-footer">
         <div className="site-wrap footer-inner">
-          <div><a href="#top" aria-label="Vault home"><VaultLogo variant="light" decorative className="site-logo" /></a><p>Project and team management for startups and small businesses.</p></div>
+          <div><Link href="/" aria-label="Vault home"><VaultLogo variant="light" decorative className="site-logo" /></Link><p>Project and team management for startups and small businesses.</p></div>
           <nav aria-label="Footer product"><h2>Product</h2><a href="#product">Features</a><a href="#solutions">Solutions</a><a href="#pricing">Pricing</a></nav>
-          <nav aria-label="Footer company"><h2>Company</h2><a href="#about">About Vault</a><a href="#availability">Availability</a><p>Contact details coming soon</p></nav>
+          <nav aria-label="Footer company"><h2>Company</h2><a href="#about">About Vault</a><Link href="/app">Interactive demo</Link><p>Contact details coming soon</p></nav>
         </div>
         <div className="site-wrap copyright">© {new Date().getFullYear()} Vault</div>
       </footer>

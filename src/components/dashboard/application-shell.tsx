@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { Bell, CalendarDays, Columns3, ChevronDown, CircleHelp, ClipboardList, FolderKanban, LayoutGrid, Menu, Search, Settings, Users, X } from "lucide-react";
+import { Bell, CalendarDays, Columns3, ClipboardList, Globe, FolderKanban, LayoutGrid, Menu, Settings, Users, X } from "lucide-react";
 import { usePathname } from "next/navigation";
 import { useRef } from "react";
 import { VaultLogo } from "@/components/vault-logo";
@@ -19,29 +19,30 @@ const primary = [
   { label: "Team", icon: Users, href: "/app/team" },
   { label: "Notifications", icon: Bell, href: "/app/notifications" },
 ];
-const secondary = [{ label: "Settings", icon: Settings, href: "/app/settings" }, { label: "Help & Support", icon: CircleHelp }];
+const settingsHref = "/app/settings";
 
 function Sidebar({ close, pathname }: { close?: () => void; pathname: string }) {
   const { workspace } = useSettings();
   return (
     <div className="dash-sidebar-content">
       <div className="dash-brand">
-        <Link href="/" aria-label="Vault public homepage"><VaultLogo decorative /></Link>
+        <Link href="/app" aria-label="Vault overview" onClick={close}><VaultLogo decorative /></Link>
         {close && <button className="dash-icon-button" type="button" aria-label="Close navigation" onClick={close}><X aria-hidden /></button>}
       </div>
-      <details className="dash-workspace">
-        <summary><span className="dash-workspace-mark" aria-hidden>{Array.from(workspace.name)[0].toUpperCase()}</span><span>{workspace.name}</span><ChevronDown aria-hidden /></summary>
-        <p>Sample workspace. Switching workspaces is unavailable.</p>
-      </details>
+      <div className="dash-workspace">
+        <span className="dash-workspace-mark" aria-hidden>{Array.from(workspace.name)[0].toUpperCase()}</span><span>{workspace.name}</span>
+      </div>
       <nav aria-label="Application navigation">
         <p className="dash-nav-label">Workspace</p>
         <ul>{primary.map(({ label, icon: Icon, href }) => (
-          <li key={label}>{href ? <Link aria-current={pathname === href ? "page" : undefined} href={href} onClick={close}><Icon aria-hidden />{label}</Link> : <span aria-disabled="true"><Icon aria-hidden />{label}</span>}</li>
+          <li key={label}><Link aria-current={pathname === href ? "page" : undefined} href={href} onClick={close}><Icon aria-hidden />{label}</Link></li>
         ))}</ul>
         <p className="dash-nav-label">Preferences</p>
-        <ul>{secondary.map(({ label, icon: Icon, href }) => (
-          <li key={label}>{href ? <Link aria-current={pathname === href ? "page" : href === "/app/settings" && pathname.startsWith(href + "/") ? "location" : undefined} href={href} onClick={close}><Icon aria-hidden />{label}</Link> : <span aria-disabled="true"><Icon aria-hidden />{label}</span>}</li>
-        ))}</ul>
+        <ul>
+          <li><Link href={settingsHref} aria-current={pathname === settingsHref ? "page" : pathname.startsWith(settingsHref + "/") ? "location" : undefined} onClick={close}><Settings aria-hidden />Settings</Link></li>
+          <li><Link href="/" onClick={close}><Globe aria-hidden />Public website</Link></li>
+        </ul>
+
       </nav>
       <p className="dash-sidebar-note">Sample workspace</p>
     </div>
@@ -63,19 +64,14 @@ export function ApplicationShell({ children }: { children: React.ReactNode }) {
       <div className="dash-frame">
         <header className="dash-header">
           <button type="button" className="dash-icon-button dash-menu-trigger" aria-label="Open navigation" aria-haspopup="dialog" aria-controls="workspace-navigation" onClick={() => drawer.current?.showModal()}><Menu aria-hidden /></button>
-          <p className="dash-crumb"><span>Workspace</span><span aria-hidden>/</span><strong>{pathname === "/app/settings/billing" ? "Billing" : [...primary, ...secondary].find((item) => item.href === pathname)?.label ?? "Overview"}</strong></p>
+          <p className="dash-crumb"><span>Workspace</span><span aria-hidden>/</span><strong>{pathname === "/app/settings/billing" ? "Billing" : pathname === settingsHref ? "Settings" : primary.find((item) => item.href === pathname)?.label ?? "Overview"}</strong></p>
           <div className="dash-tools">
-            <details name="dashboard-tools" className="dash-tool dash-search">
-              <summary><Search aria-hidden /><span>Search workspace</span></summary>
-              <p>Search is unavailable in this sample workspace.</p>
-            </details>
             <Link href="/app/notifications" className="dash-icon-button" aria-label={`Notifications, ${unread} unread`}>
               <Bell aria-hidden />{unread > 0 && <i className="dash-unread" aria-hidden />}
             </Link>
-            <details name="dashboard-tools" className="dash-tool">
-              <summary className="dash-icon-button" aria-label="Profile"><span className="dash-avatar">{member?.initials ?? "?"}</span></summary>
-              <p><strong>{member ? memberLabel(member) : "Sample member"}</strong><br />Sample profile</p>
-            </details>
+            <Link href={settingsHref} className="dash-icon-button" aria-label={member ? `Profile settings for ${memberLabel(member)}` : "Profile settings"}>
+              <span className="dash-avatar" aria-hidden>{member?.initials ?? "?"}</span>
+            </Link>
           </div>
         </header>
         <main id="dashboard-main" tabIndex={-1} className="dash-main">{children}</main>

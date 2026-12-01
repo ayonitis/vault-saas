@@ -83,7 +83,7 @@ export function TeamView() {
           {(term || role || status) && <button type="button" onClick={() => { reset(); search.current?.focus(); }}>Clear filters</button>}
         </div>
         {visible.length ? <ul className="project-list">{visible.map((member) => (
-          <li className="team-row" key={member.id}>
+          <li className="team-row" key={member.id} id={`member-${member.id}`}>
             <span className="dash-avatar" aria-hidden>{member.initials}</span>
             <div className="project-record team-name"><h2><button type="button" onClick={() => setAction({ kind: "details", id: member.id })}>{member.name}</button></h2><p>{member.email}</p></div>
             <span className="team-role">{member.role}</span>
