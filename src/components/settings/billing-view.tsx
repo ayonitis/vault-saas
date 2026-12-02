@@ -45,18 +45,18 @@ export function BillingView() {
         <p className="billing-workspace">{workspace.name}</p>
         <h2 id="billing-current" ref={summary} tabIndex={-1}>Current plan <span>{current.name}</span></h2>
       </div>
-      <p className="billing-demo-note"><strong>Demo subscription</strong> Plan changes are saved in this browser. They do not start a subscription or create a charge.</p>
+      <div className="billing-demo-note"><p><strong>Demo subscription</strong> Plan changes are saved in this browser. They do not start a subscription or create a charge.</p><a className="project-button billing-compare-link" href="#billing-compare">Compare plans</a></div>
       <p className="billing-notice" role="status">{notice}</p>
     </section>
 
     <section className="billing-comparison" aria-labelledby="billing-compare">
-      <h2 id="billing-compare">Compare plans</h2>
-      <p>Prices, usage limits, and paid features are still being decided. All demo tools stay available when you switch plans.</p>
+      <h2 id="billing-compare" tabIndex={-1}>Compare plans</h2>
+      <p>Plan details are illustrative. Pricing, limits, and paid features are still being decided. All demo tools remain available on every plan.</p>
       <ul className="billing-plans" role="list">
         {plans.map((plan) => {
           const selected = plan.id === current.id;
           return <li key={plan.id} data-current={selected}>
-            <h3>{plan.name}</h3>
+            <div className="billing-plan-heading"><h3>{plan.name}</h3>{plan.id === "pro" && <span>Recommended</span>}</div>
             <p>{plan.summary}</p>
             <div className="billing-capabilities">
               <h4>{plan.id === "free" ? "Available in the demo" : "Planned capabilities"}</h4>

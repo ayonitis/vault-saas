@@ -1,6 +1,7 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
+import { recordStorageRecovery, setStorageFailure } from "./storage-feedback";
 
 export function createBrowserStore<T>(
   key: string,
@@ -9,6 +10,7 @@ export function createBrowserStore<T>(
 ) {
   let observed: string | null | undefined;
   let snapshot = sample;
+  let readFailed = false;
   const change = key + ":changed";
 
   function read() {
@@ -17,18 +19,26 @@ export function createBrowserStore<T>(
       stored = window.localStorage.getItem(key);
     } catch {
       observed = undefined;
+      readFailed = true;
+      setStorageFailure(key, "read", true);
       return sample;
     }
+    readFailed = false;
+    setStorageFailure(key, "read", false);
     if (stored === observed) return snapshot;
     observed = stored;
     snapshot = sample;
     if (stored !== null) {
       try {
         const parsed: unknown = JSON.parse(stored);
-        if (decode(parsed)) snapshot = parsed;
+        if (decode(parsed)) {
+          snapshot = parsed;
+          return snapshot;
+        }
       } catch {
-        // Malformed storage falls back to the seeded workspace.
+        // Unreadable data uses the same fallback as an invalid record shape.
       }
+      recordStorageRecovery();
     }
     return snapshot;
   }
@@ -49,11 +59,23 @@ export function createBrowserStore<T>(
     read,
     useRecords: () => useSyncExternalStore(subscribe, read, () => sample),
     update(changeRecords: (records: readonly T[]) => readonly T[]) {
+      const records = read();
+      // If the existing value cannot be checked, avoid writing over it.
+      if (readFailed) return false;
+
+      let next: readonly T[];
       try {
-        window.localStorage.setItem(key, JSON.stringify(changeRecords(read())));
+        next = changeRecords(records);
       } catch {
         return false;
       }
+      try {
+        window.localStorage.setItem(key, JSON.stringify(next));
+      } catch {
+        setStorageFailure(key, "write", true);
+        return false;
+      }
+      setStorageFailure(key, "write", false);
       window.dispatchEvent(new Event(change));
       return true;
     },

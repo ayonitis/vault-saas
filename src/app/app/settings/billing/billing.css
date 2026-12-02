@@ -7,6 +7,8 @@
 .billing-workspace, .billing-demo-note, .billing-comparison > p, .billing-plans p { color: var(--text-secondary); font-size: 0.875rem; }
 .billing-workspace, .billing-dialog p { overflow-wrap: anywhere; }
 .billing-demo-note strong { display: block; color: var(--text-primary); }
+.billing-compare-link { margin-top: 0.75rem; color: var(--text-primary); }
+#billing-compare { scroll-margin-top: 1rem; }
 .billing-notice { grid-column: 1 / -1; font-size: 0.875rem; }
 .billing-notice:empty { position: absolute; }
 .billing-comparison { margin-top: 2rem; }
@@ -15,6 +17,8 @@
 .billing-plans > li { display: grid; grid-template-rows: subgrid; grid-row: span 4; align-items: start; row-gap: 0.5rem; border-top: 3px solid transparent; padding: 1.25rem 1.5rem; }
 .billing-plans > li + li { border-left: 1px solid var(--border-subtle); }
 .billing-plans > li[data-current="true"] { border-top-color: var(--vault-lime); }
+.billing-plan-heading { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 0.5rem; }
+.billing-plan-heading span { color: var(--text-secondary); font-size: 0.8125rem; font-weight: 600; }
 .billing-capabilities { margin: 0.5rem 0 0.75rem; padding-top: 0.875rem; border-top: 1px solid var(--border-subtle); font-size: 0.875rem; }
 .billing-capabilities h4 { font-weight: 600; margin-bottom: 0.375rem; }
 .billing-capabilities ul { list-style: disc; padding-left: 1.125rem; }

@@ -4,6 +4,7 @@ import Link from "next/link";
 import { Bell, CalendarDays, Columns3, ClipboardList, Globe, FolderKanban, LayoutGrid, Menu, Settings, Users, X } from "lucide-react";
 import { usePathname } from "next/navigation";
 import { useRef } from "react";
+import { StorageNotice } from "./storage-notice";
 import { VaultLogo } from "@/components/vault-logo";
 import { useSettings } from "@/lib/settings-store";
 import { unreadCount, useNotifications } from "@/lib/notification-store";
@@ -74,7 +75,7 @@ export function ApplicationShell({ children }: { children: React.ReactNode }) {
             </Link>
           </div>
         </header>
-        <main id="dashboard-main" tabIndex={-1} className="dash-main">{children}</main>
+        <main id="dashboard-main" tabIndex={-1} className="dash-main"><StorageNotice />{children}</main>
       </div>
     </div>
   );

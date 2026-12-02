@@ -76,6 +76,7 @@
 @media (width < 48rem) {
   .board-lanes { grid-template-columns: minmax(0, 1fr); }
   .board-lane { min-height: auto; }
+  .board-grip { display: none; }
   .board-toolbar { margin-bottom: 1rem; }
   .board-toolbar .task-select-filters { width: 100%; }
   .board-card-list { gap: 0.75rem; }
