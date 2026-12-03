@@ -4,6 +4,8 @@
 
 Vault is a frontend demo of an all-in-one project and team management workspace for startups and small businesses. It brings project planning, task assignments, deadlines, and progress into one interface.
 
+[Open the live Vault demo](https://vault-saas-nine.vercel.app/) — no account required.
+
 ## Screenshots
 
 Screenshots of the public site and demo workspace will be added here.
